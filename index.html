@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leitor OCR de PDFs v12 (Busca Dupla)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Leitor OCR de Documentos v12</h1>
+        <p>Carregue até 50 arquivos PDF para extrair o texto.</p>
+    </header>
+
+    <main>
+        <div class="container-upload">
+            <h2>1. Carregar Documentos</h2>
+            <div class="config-ocr">
+                <label for="psm-select">Modo de Leitura (PSM):</label>
+                <select id="psm-select" title="Escolha o modo de layout do Tesseract. 'Auto' é o padrão. Tente 'Bloco Único' (PSM 6) ou 'Texto Esparso' para documentos difíceis.">
+                    <option value="3" selected>Auto (Padrão)</option>
+                    <option value="4">Coluna Única</option>
+                    <option value="6">Bloco Único (PSM 6)</option>
+                    <option value="11">Texto Esparso (Recibos)</option>
+                    <option value="12">Texto Esparso (OCR)</option>
+                </select>
+            </div>
+            <input type="file" id="pdf-input" multiple accept=".pdf">
+            <label for="pdf-input" class="upload-button">Selecionar Arquivos</label>
+            <div id="status">Nenhum arquivo selecionado.</div>
+        </div>
+
+        <div class="container-processamento">
+            <div class="coluna-arquivos">
+                <h2>2. Fila de Processamento</h2>
+                <input type="text" id="filtro-arquivos" placeholder="Filtrar arquivos por nome...">
+                <button id="btn-limpar-lista" class="btn-limpar-lista">Limpar Lista de Arquivos</button>
+                <ul id="lista-arquivos">
+                    </ul>
+            </div>
+
+            <div class="coluna-extracao">
+                <h2>3. Texto Extraído</h2>
+                <div id="nome-arquivo-ativo">Selecione um arquivo para ver o texto.</div>
+                <div id="texto-extraido" contenteditable="false"> 
+                    <p class="placeholder">O texto do documento selecionado aparecerá aqui após o processamento...</p>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="container-tabela-manual">
+            <h2>Tabela de Colagem Manual</h2>
+            <p>Use "Selecionar + Clicar na Célula" para esta tabela.</p>
+            
+            <table id="tabela-dados-manual">
+                <thead>
+                    <tr>
+                        <th contenteditable="true">Info 1 (Manual)</th>
+                        <th contenteditable="true">Info 2 (Manual)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td contenteditable="true"></td>
+                        <td contenteditable="true"></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="controles-tabela">
+                <button id="btn-add-linha-manual">+ Adicionar Linha</button>
+                <button id="btn-add-coluna-manual">+ Adicionar Coluna</button>
+            </div>
+            <div class="controles-tabela">
+                <button id="btn-copiar-tabela-manual">Copiar Tabela (CSV)</button>
+                <button id="btn-limpar-tabela-manual">Limpar Tabela</button>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="container-extracao-auto">
+            <h2>Ferramenta Pescador (Busca Inteligente)</h2>
+            <p>Use as setas (❮, ❯) para o PDF *ativo*, ou "Buscar em TODOS" para *lote*.</p>
+            
+            <div class="controles-busca">
+                <input type="text" id="busca-input-inteligente" placeholder="Digite a Etiqueta (ex: Nome)">
+                <button id="btn-busca-anterior">❮ Anterior</button>
+                <button id="btn-busca-proximo">Buscar ❯</button>
+                <button id="btn-pescar">🐟 Pescar!</button>
+            </div>
+            <div class="controles-busca">
+                 <button id="btn-busca-global">🌎 Buscar em TODOS os PDFs</button>
+            </div>
+
+            <div id="painel-contexto">
+                Resultado da busca no arquivo ativo...
+            </div>
+
+            <ul id="painel-review">
+                </ul>
+
+            <table id="tabela-pescador">
+                <thead>
+                    <tr>
+                        <th contenteditable="true">Info 1 (Pescado)</th>
+                        <th contenteditable="true">Info 2 (Pescado)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td contenteditable="true"></td>
+                        <td contenteditable="true"></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="controles-tabela">
+                <button id="btn-add-linha-pescador">+ Adicionar Linha</button>
+                <button id="btn-add-coluna-pescador">+ Adicionar Coluna</button>
+                <button id="btn-copiar-tabela-pescador">Copiar Tabela (CSV)</button>
+                <button id="btn-limpar-tabela-pescador">Limpar Tabela</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.min.js"></script>
+    <script src='https://cdn.jsdelivr.net/npm/tesseract.js@2.1.5/dist/tesseract.min.js'></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
